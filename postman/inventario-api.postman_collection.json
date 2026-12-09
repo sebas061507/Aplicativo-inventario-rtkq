@@ -1,0 +1,126 @@
+{
+  "info": {
+    "name": "API Inventario de Libros",
+    "description": "Operaciones CRUD para el inventario de libros.",
+    "_postman_id": "inventario-libros-api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api/libros"
+    },
+    {
+      "key": "libroId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Listar libros",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}"
+      }
+    },
+    {
+      "name": "Obtener libro por ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/{{libroId}}"
+      }
+    },
+    {
+      "name": "Crear libro",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Cien años de soledad\",\n  \"autor\": \"Gabriel García Márquez\",\n  \"sinopsis\": \"Novela de realismo mágico.\",\n  \"fecha_publicacion\": \"1967-06-05\",\n  \"edicion\": \"Primera edición\",\n  \"cantidad\": 5\n}"
+        },
+        "url": "{{baseUrl}}"
+      }
+    },
+    {
+      "name": "Actualizar libro",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Cien años de soledad\",\n  \"autor\": \"Gabriel García Márquez\",\n  \"sinopsis\": \"Novela de realismo mágico.\",\n  \"fecha_publicacion\": \"1967-06-05\",\n  \"edicion\": \"Edición actualizada\",\n  \"cantidad\": 8\n}"
+        },
+        "url": "{{baseUrl}}/{{libroId}}"
+      }
+    },
+    {
+      "name": "Eliminar libro",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/{{libroId}}"
+      }
+    },
+    {
+      "name": "Alquilar libro",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cantidad\": 1,\n  \"cliente\": {\n    \"nombre\": \"Ana Pérez\",\n    \"documento\": \"1234567890\",\n    \"telefono\": \"3001234567\",\n    \"email\": \"ana@example.com\"\n  }\n}"
+        },
+        "url": "{{baseUrl}}/{{libroId}}/alquilar"
+      }
+    },
+    {
+      "name": "Alquilar varios libros",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cliente\": {\n    \"nombre\": \"Ana Pérez\",\n    \"documento\": \"1234567890\",\n    \"telefono\": \"3001234567\",\n    \"email\": \"ana@example.com\"\n  },\n  \"libros\": [\n    { \"id\": 4, \"cantidad\": 1 },\n    { \"id\": 5, \"cantidad\": 1 }\n  ]\n}"
+        },
+        "url": "{{baseUrl}}/alquilar-multiple"
+      }
+    },
+    {
+      "name": "Actualizar estado del libro",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"edicion\": \"Edición actualizada\"\n}"
+        },
+        "url": "{{baseUrl}}/{{libroId}}"
+      }
+    }
+  ]
+}
